@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Router, NavigationStart } from '@angular/router';
+import { Router, NavigationStart, NavigationEnd } from '@angular/router';
 import { Subscription } from 'rxjs';
 
 @Component({
@@ -32,6 +32,12 @@ export class NavigationListenerComponent implements OnInit, OnDestroy {
     this.routerSub = this.router.events.subscribe(event => {
       if (event instanceof NavigationStart) {
         this.isNavigating = true;
+        console.log('NavigationStart:', event.url);
+        this.currentUrl = event.url;
+        // Bạn có thể thực hiện logic khác ở đây, ví dụ: hiển thị loader
+      }
+      if (event instanceof NavigationEnd) {
+        this.isNavigating = false;
         console.log('NavigationStart:', event.url);
         this.currentUrl = event.url;
         // Bạn có thể thực hiện logic khác ở đây, ví dụ: hiển thị loader
