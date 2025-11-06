@@ -19,6 +19,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { UserComponent } from './rxjs/merge-map/user.component';
 import { UserSequentialComponent } from './rxjs/concat-map/user-sequential.component';
 import { MyComponent } from './rxjs/exhaust-map/my-component.component';
+import { NavigationListenerComponent } from './router/app-navigation-listener/app-navigation-listener.component';
 
 @NgModule({
   declarations: [
@@ -35,7 +36,8 @@ import { MyComponent } from './rxjs/exhaust-map/my-component.component';
     SearchComponent,
     UserComponent,
     UserSequentialComponent,
-    MyComponent
+    MyComponent,
+    NavigationListenerComponent
   ],
   imports: [
     BrowserModule,
